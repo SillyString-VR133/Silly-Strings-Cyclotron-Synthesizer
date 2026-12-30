@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SSCS™</title>
+<link rel="icon" type="image/png" href="icon.png" />
+<link rel="apple-touch-icon" href="icon.png" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0b0e14; color: #e2e8f0; font-family: monospace; display: flex; justify-content: center; padding: 18px 10px; }
+  .box { width: 100%; max-width: 800px; background: #111622; border: 1px solid #1e293b; border-radius: 12px; padding: 18px; }
+  h1 { font-size: 1.2rem; color: #38bdf8; }
+  .sub { font-size: 0.78rem; color: #94a3b8; margin: 4px 0 14px; border-bottom: 1px solid #1e293b; padding-bottom: 10px; }
+  .eq { display: flex; align-items: center; justify-content: center; gap: 12px; background: #0f172a; border: 1px solid #1e293b; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+  .col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .lbl { font-size: 0.7rem; color: #94a3b8; font-weight: bold; }
+  .eq input { width: 105px; height: 74px; background: #070a10; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 1.7rem; font-weight: bold; text-align: center; font-family: inherit; outline: none; }
+  .res { width: 135px; height: 74px; background: #070a10; border: 1px dashed #334155; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .rz { font-size: 1.6rem; font-weight: bold; color: #4ade80; }
+  .rs { font-size: 0.75rem; color: #94a3b8; }
+  .op { font-size: 1.5rem; color: #64748b; margin-top: 12px; }
+  .qbeam { display: flex; gap: 4px; margin-top: 2px; }
+  .qbtn { padding: 3px 8px; font-size: 0.68rem; background: #1e293b; border: 1px solid #475569; color: #38bdf8; border-radius: 4px; cursor: pointer; }
+  .btns { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  button, .fbtn { background: #1e293b; color: #fff; border: 1px solid #334155; padding: 8px 12px; border-radius: 7px; font-weight: bold; cursor: pointer; font-family: inherit; font-size: 0.78rem; display: inline-flex; align-items: center; }
+  .pri { background: #0284c7; border-color: #0ea5e9; }
+  .ven { background: #1e293b; border-color: #8b5cf6; color: #c4b5fd; }
+  .ven-on { background: #5b21b6; border-color: #a78bfa; color: #fff; box-shadow: 0 0 10px rgba(139, 92, 246, 0.5); }
+  .ven-cool { background: #431407; border-color: #f97316; color: #fdba74; cursor: not-allowed; }
+  .ovd { background: #3b0764; border-color: #d946ef; color: #f5d0fe; }
+  .bgm-on { background: #064e3b; border-color: #22c55e; color: #4ade80; }
+  .exp { border-color: #22c55e; color: #4ade80; }
+  .dng { background: #7f1d1d; border-color: #ef4444; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+  .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 8px; padding: 9px; text-align: center; }
+  .card span { font-size: 0.7rem; color: #94a3b8; }
+  .card h2 { font-size: 1.1rem; margin-top: 3px; }
+  .grid-on { border-color: #eab308; box-shadow: 0 0 10px rgba(234, 179, 8, 0.3); }
+  .grid-on h2 { color: #facc15; }
+  .bar { width: 100%; height: 9px; background: #070a10; border-radius: 9px; overflow: hidden; margin-bottom: 10px; }
+  .fill { height: 100%; width: 0%; background: #38bdf8; }
+  .log { background: #070a10; border: 1px solid #1e293b; border-radius: 8px; padding: 9px; height: 100px; overflow-y: auto; font-size: 0.76rem; color: #38bdf8; margin-bottom: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 4px; max-height: 170px; overflow-y: auto; background: #0f172a; padding: 9px; border-radius: 8px; }
+  .cell { background: #070a10; border: 1px solid #1e293b; border-radius: 5px; padding: 4px 2px; text-align: center; font-size: 0.68rem; opacity: 0.35; }
+  .on { opacity: 1; border-color: #22c55e; color: #4ade80; cursor: pointer; }
+  .on strong { display: block; font-size: 0.8rem; color: #fff; }
+  .ft { margin-top: 10px; text-align: center; font-size: 0.8rem; font-weight: bold; color: #ef4444; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>SILLY STRING'S CYCLOTRON SYNTHESIZER™ (SSCS™)</h1>
+  <div class="sub">Symbols (N = Nitrogen, n = Neutron, α = Alpha +2) | BGS Alpha-Chains | Scaling Wall Power Boost (+1x/20 Z)</div>
+  <div class="eq">
+    <div class="col"><div class="lbl">BEAM (Z/n/α)</div><input id="bIn" oninput="prev()" /><div class="qbeam"><button class="qbtn" onclick="setBeam('n')">n (0)</button><button class="qbtn" onclick="setBeam('α')">α (+2)</button></div></div>
+    <div class="op">+</div>
+    <div class="col"><div class="lbl">TARGET</div><input id="tIn" oninput="prev()" /></div>
+    <div class="op">=</div>
+    <div class="col"><div class="lbl">RESULT</div><div class="res"><div class="rz" id="rZ"></div><div class="rs" id="rS"></div></div></div>
+  </div>
+  <div class="btns">
+    <button class="pri" onclick="go()">Start Run</button>
+    <button onclick="stop()">Abort Run</button>
+    <button id="vBtn" class="ven" onclick="togVenus()">VENUS: OFF (2 left)</button>
+    <button id="ovBtn" class="ovd" title="Sacrifice 10 random non-base elements for +4 VENUS runs (4-day cooldown)" onclick="overdriveVenus()">Upgrade Cyclotron (+4 VENUS, -10 Z)</button>
+    <button id="mBtn" class="ven" onclick="togMusic()">Synth BGM: OFF</button>
+    <label class="fbtn">Load MP3<input type="file" accept="audio/*" style="display:none" onchange="loadMp3(event)" /></label>
+    <button class="exp" onclick="exportSave()">Export Save</button>
+    <label class="fbtn" style="border-color:#38bdf8;color:#38bdf8">Import Save / SSCS<input type="file" accept=".html,.htm,.txt,.json" style="display:none" onchange="importOldSscs(event)" /></label>
+    <button id="wBtn" class="dng" onclick="wipe()">Reset Save</button>
+  </div>
+  <audio id="mp3Player" loop></audio>
+  <div class="stats">
+    <div class="card"><span>UNLOCKED</span><h2 id="uSt">31 / 118</h2></div>
+    <div class="card"><span>CROSS SECTION</span><h2 id="sSt">--</h2></div>
+    <div class="card"><span>TIME LEFT</span><h2 id="tSt">--</h2></div>
+    <div class="card" id="pCard"><span>BATTERY POWER</span><h2 id="pSt">--%</h2></div>
+  </div>
+  <div class="bar"><div class="fill" id="pBar"></div></div>
+  <div class="log" id="log">(READY) SSCS™ online!</div>
+  <div class="grid" id="grid"></div>
+  <div class="ft">Made by Silly_string_vr</div>
+</div>
+<script>
+  const ROOTS = "n,u,b,t,q,p,h,s,o,e".split(",");
+  const SYM = "n,H,He,Li,Be,B,C,N,O,F,Ne,Na,Mg,Al,Si,P,S,Cl,Ar,K,Ca,Sc,Ti,V,Cr,Mn,Fe,Co,Ni,Cu,Zn,Ga,Ge,As,Se,Br,Kr,Rb,Sr,Y,Zr,Nb,Mo,Tc,Ru,Rh,Pd,Ag,Cd,In,Sn,Sb,Te,I,Xe,Cs,Ba,La,Ce,Pr,Nd,Pm,Sm,Eu,Gd,Tb,Dy,Ho,Er,Tm,Yb,Lu,Hf,Ta,W,Re,Os,Ir,Pt,Au,Hg,Tl,Pb,Bi,Po,At,Rn,Fr,Ra,Ac,Th,Pa,U,Np,Pu,Am,Cm,Bk,Cf,Es,Fm,Md,No,Lr,Rf,Db,Sg,Bh,Hs,Mt,Ds,Rg,Cn,Nh,Fl,Mc,Lv,Ts,Og,Uue,Ubn,Ubu,Ubb,Ubt,Ubq,Ubp,Ubh,Ubs,Ubo,Ube,Utn,Utu,Utb,Sa,Utq,Utp,Uth,Uts,Uto,Ute,Uqn,Uqu,Uqb,Uqt,Uqq,Uqp,Uqh,Uqs,Uqo,Uqe,Upn".split(",");
+  for (let z = 151; z <= 250; z++) { const d1 = Math.floor(z / 100), d2 = Math.floor((z % 100) / 10), d3 = z % 10; SYM.push(ROOTS.at(d1).toUpperCase() + ROOTS.at(d2) + ROOTS.at(d3)); }
+  const MAP = new Map(); for (let i = 1; i < SYM.length; i++) MAP.set(SYM.at(i).toLowerCase(), i);
+  const BASE = new Set(); for (let i = 1; i <= 26; i++) BASE.add(i); BASE.add(92); BASE.add(94); BASE.add(96); BASE.add(97); BASE.add(98);
+  let sv = null, run = null, venus = false, vMax = 2, vUses = 0, vCoolEnd = 0, ovCoolEnd = 0, confirmReset = false, resetTimer = null;
+  let gridBoost = false, lastGridState = null, lastGridMult = null, batPct = "--", tog = true;
+  try { sv = JSON.parse(localStorage.getItem("sscs_u") || "null"); } catch(e) {}
+  try { run = JSON.parse(localStorage.getItem("sscs_r") || "null"); } catch(e) {}
+  try { const vst = JSON.parse(localStorage.getItem("sscs_vstate") || "null"); if (vst) { venus = !!vst.venus; vMax = vst.vMax || 2; vUses = vst.vUses || 0; vCoolEnd = vst.vCoolEnd || 0; ovCoolEnd = vst.ovCoolEnd || 0; } } catch(e) {}
+  let unl = (sv && sv.length > 0) ? new Set(sv) : new Set(BASE);
+  function getGridMult() { return gridBoost ? 2 + Math.floor(unl.size / 20) : 1; }
+  function renderPowerCard() {
+    const pCard = document.getElementById("pCard"), pSt = document.getElementById("pSt"); if (batPct === "--") return; const mult = getGridMult();
+    pCard.className = gridBoost ? "card grid-on" : "card"; pSt.textContent = gridBoost ? batPct + "% ⚡ " + mult + "x" : batPct + "% (1x)";
+    if (lastGridState !== null && lastGridState !== gridBoost) log(gridBoost ? "(POWER) Charger plugged in! Wall Power Boost ONLINE (" + mult + "x)!" : "(POWER) Switched back to (" + batPct + ")x Battery Power.");
+    else if (gridBoost && lastGridMult !== null && mult > lastGridMult) log("(POWER) " + unl.size + " elements reached! Wall Power Boost increased to " + mult + "x!");
+    lastGridState = gridBoost; lastGridMult = mult;
+  }
+  if ("getBattery" in navigator) { navigator.getBattery().then(bat => { function updBat() { batPct = Math.round(bat.level * 100); gridBoost = !!bat.charging; renderPowerCard(); prev(); } updBat(); bat.addEventListener("levelchange", updBat); bat.addEventListener("chargingchange", updBat); }).catch(() => {}); }
+  function exportSave() {
+    const now = Date.now(), cap = capZ(), missing = [];
+    for (let z = 1; z <= cap; z++) { if (!unl.has(z)) missing.push({ z: z, symbol: SYM.at(z) }); }
+    const timers = {
+      activeRun: run ? { target: SYM.at(run.z) + " (Z=" + run.z + ")", remainingSec: Math.max(0, Math.ceil((run.e - now) / 1000)), remainingText: fmt(Math.max(0, (run.e - now) / 1000)), endsAt: new Date(run.e).toISOString() } : null,
+      venusCooldown: vCoolEnd > now ? { remainingSec: Math.ceil((vCoolEnd - now) / 1000), remainingText: fmt(Math.ceil((vCoolEnd - now) / 1000)), readyAt: new Date(vCoolEnd).toISOString() } : { status: "READY", runsLeft: Math.max(0, vMax - vUses) },
+      upgradeCooldown: ovCoolEnd > now ? { remainingSec: Math.ceil((ovCoolEnd - now) / 1000), remainingText: fmt(Math.ceil((ovCoolEnd - now) / 1000)), readyAt: new Date(ovCoolEnd).toISOString() } : { status: "READY" }
+    };
+    const payload = { app: "SSCS", version: 6, exportedAt: new Date().toISOString(), currentCap: cap, unlockedCount: unl.size, unlocked: Array.from(unl).sort((a, b) => a - b), missingCount: missing.length, missingElements: missing, timers: timers, run: run, venusState: { venus: venus, vMax: vMax, vUses: vUses, vCoolEnd: vCoolEnd, ovCoolEnd: ovCoolEnd } };
+    const url = URL.createObjectURL(new Blob(new Array(JSON.stringify(payload, null, 2)), { type: "application/json" }));
+    const a = document.createElement("a"); a.href = url; a.download = "sscs-save-" + new Date().toISOString().slice(0, 10) + ".json"; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+    log("(EXPORT) Exported " + unl.size + " unlocked, " + missing.length + " missing, & all active timers!");
+  }
+  function importOldSscs(e) {
+    const file = e.target.files.item(0); if (!file) return; const reader = new FileReader();
+    reader.onload = function(ev) {
+      const txt = ev.target.result.trim();
+      try {
+        const parsed = JSON.parse(txt), arr = (parsed instanceof Array) ? parsed : (parsed && (parsed.unlocked instanceof Array) ? parsed.unlocked : null);
+        if (arr) { arr.forEach(z => { if (z > 0 && z <= 250) unl.add(Number(z)); }); if (parsed.run !== undefined) run = parsed.run; if (parsed.venusState) { venus = !!parsed.venusState.venus; vMax = parsed.venusState.vMax || 2; vUses = parsed.venusState.vUses || 0; vCoolEnd = parsed.venusState.vCoolEnd || 0; ovCoolEnd = parsed.venusState.ovCoolEnd || 0; } save(); updVenusBtn(); renderPowerCard(); draw(); prev(); log("(IMPORT) Loaded save " + file.name + " (" + unl.size + " unlocked)!"); e.target.value = ""; return; }
+      } catch(err) {}
+      const nums = txt.match(/\b([1-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|250)\b/g);
+      if (nums && !txt.includes("<!DOCTYPE")) { nums.forEach(n => { const z = parseInt(n, 10); if (z > 0 && z <= 250) unl.add(z); }); save(); updVenusBtn(); renderPowerCard(); draw(); prev(); log("(IMPORT) Loaded numbers (" + unl.size + " unlocked)!"); }
+      e.target.value = "";
+    }; reader.readAsText(file);
+  }
+  let audioCtx = null, bgmOn = false, bgmTimer = null, step = 0, noiseBuf = null;
+  const LEAD = Array.of(261.63,0,329.63,392.00,523.25,0,493.88,392.00,329.63,392.00,440.00,0,392.00,329.63,293.66,0,293.66,0,349.23,440.00,587.33,0,523.25,440.00,392.00,440.00,493.88,523.25,587.33,0,392.00,0);
+  const ARP = Array.of(130.81,164.81,196.00,261.63,130.81,164.81,196.00,261.63,110.00,130.81,164.81,220.00,110.00,130.81,164.81,220.00,146.83,174.61,220.00,293.66,146.83,174.61,220.00,293.66,98.00,123.47,146.83,196.00,98.00,123.47,146.83,196.00);
+  const BASS = Array.of(65.41,65.41,55.00,55.00,73.42,73.42,49.00,49.00);
+  function initAudio() { if (!audioCtx) { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); const len = audioCtx.sampleRate * 0.2; noiseBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate); const data = noiseBuf.getChannelData(0); for (let i = 0; i < len; i++) data.set(Array.of(Math.random() * 2 - 1), i); } }
+  function playTone(freq, dur, type = "triangle", vol = 0.05) { if (!freq) return; initAudio(); const osc = audioCtx.createOscillator(), gain = audioCtx.createGain(); osc.type = type; osc.frequency.value = freq; gain.gain.setValueAtTime(vol, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur); osc.connect(gain); gain.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + dur); }
+  function playKick() { initAudio(); const osc = audioCtx.createOscillator(), gain = audioCtx.createGain(); osc.type = "sine"; osc.frequency.setValueAtTime(140, audioCtx.currentTime); osc.frequency.exponentialRampToValueAtTime(35, audioCtx.currentTime + 0.12); gain.gain.setValueAtTime(0.16, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.13); osc.connect(gain); gain.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + 0.13); }
+  function playDrum(isSnare) { initAudio(); const src = audioCtx.createBufferSource(), gain = audioCtx.createGain(), filt = audioCtx.createBiquadFilter(); src.buffer = noiseBuf; filt.type = isSnare ? "bandpass" : "highpass"; filt.frequency.value = isSnare ? 1200 : 7000; const dur = isSnare ? 0.11 : 0.04; gain.gain.setValueAtTime(isSnare ? 0.08 : 0.03, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur); src.connect(filt); filt.connect(gain); gain.connect(audioCtx.destination); src.start(); src.stop(audioCtx.currentTime + dur); }
+  function togMusic() { bgmOn = !bgmOn; const mb = document.getElementById("mBtn"), mp3 = document.getElementById("mp3Player"); if (bgmOn) { mp3.pause(); mb.textContent = "Synth BGM: ON"; mb.className = "bgm-on"; initAudio(); bgmTimer = setInterval(() => { const s32 = step % 32, s8 = step % 8; playTone(LEAD.at(s32), 0.2, "square", 0.032); playTone(ARP.at(s32), 0.14, "triangle", 0.035); if (s8 % 2 === 0) playTone(BASS.at(Math.floor(s32 / 4)), 0.25, "sawtooth", 0.03); if (s8 === 0 || s8 === 4 || s8 === 6) playKick(); if (s8 === 2 || s8 === 6) playDrum(true); playDrum(false); step++; }, 145); } else { clearInterval(bgmTimer); mb.textContent = "Synth BGM: OFF"; mb.className = ""; } }
+  function loadMp3(e) { const file = e.target.files.item(0); if (!file) return; if (bgmOn) togMusic(); const mp3 = document.getElementById("mp3Player"); mp3.src = URL.createObjectURL(file); mp3.volume = 0.4; mp3.play(); log("(AUDIO) Playing MP3: " + file.name); }
+  function fanfare() { Array.of(523.25, 659.25, 783.99, 1046.50).forEach((f, idx) => setTimeout(() => playTone(f, 0.3, "square", 0.05), idx * 90)); }
+  function setBeam(val) { document.getElementById("bIn").value = val; prev(); }
+  function capZ() { return unl.has(150) ? 250 : (unl.has(118) ? 150 : 118); }
+  function save() { try { localStorage.setItem("sscs_u", JSON.stringify(Array.from(unl))); localStorage.setItem("sscs_r", JSON.stringify(run)); localStorage.setItem("sscs_vstate", JSON.stringify({ venus: venus, vMax: vMax, vUses: vUses, vCoolEnd: vCoolEnd, ovCoolEnd: ovCoolEnd })); } catch(e) {} }
+  function log(t) { const d = document.createElement("div"); d.textContent = t; const b = document.getElementById("log"); b.appendChild(d); b.scrollTop = b.scrollHeight; }
+  function checkVenusCool() { if (vCoolEnd > 0 && Date.now() >= vCoolEnd) { vCoolEnd = 0; vUses = 0; vMax = 2; save(); log("(VENUS) Cryo-cooling complete! Superconducting magnets ready."); } if (ovCoolEnd > 0 && Date.now() >= ovCoolEnd) { ovCoolEnd = 0; save(); log("(UPGRADE READY) Upgrade Cyclotron (+4 VENUS) cooldown finished!"); } }
+  function overdriveVenus() {
+    if (run) return log("(BUSY) Abort active run before upgrading cyclotron."); checkVenusCool(); if (ovCoolEnd > Date.now()) return log("(UPGRADE COOL) Upgrade Cyclotron ready in " + fmt(Math.ceil((ovCoolEnd - Date.now()) / 1000)) + ".");
+    const extra = Array.from(unl).filter(z => !BASE.has(z)); if (extra.length < 10) return log("(UPGRADE LOCKED) Need 10 extra elements unlocked beyond base 31 (have " + extra.length + "/10).");
+    const lost = new Array(); for (let i = 0; i < 10; i++) { const idx = Math.floor(Math.random() * extra.length); const z = extra.splice(idx, 1).at(0); unl.delete(z); lost.push(SYM.at(z)); }
+    if (vCoolEnd > Date.now()) { vCoolEnd = 0; vUses = 0; vMax = 4; } else { vMax += 4; } venus = true; ovCoolEnd = Date.now() + 4 * 86400 * 1000;
+    save(); updVenusBtn(); renderPowerCard(); draw(); prev(); log("(UPGRADE CYCLOTRON) Sacrificed 10 elements (" + lost.join(", ") + ") -> +4 VENUS Runs (" + (vMax - vUses) + " left)! 4d cooldown.");
+  }
+  function togVenus() { if (run) return log("(BUSY) Abort active run before toggling VENUS."); checkVenusCool(); if (vCoolEnd > Date.now()) return log("(COOLING) VENUS magnets overheated! Ready in " + fmt(Math.ceil((vCoolEnd - Date.now()) / 1000)) + "."); venus = !venus; save(); updVenusBtn(); prev(); log(venus ? "(VENUS) ONLINE (10x Flux) — " + (vMax - vUses) + " discovery run(s) left." : "(VENUS) Switched to AECR-U source (1x Flux)."); }
+  function updVenusBtn() {
+    const vb = document.getElementById("vBtn"), ob = document.getElementById("ovBtn"), now = Date.now(), rem = Math.max(0, vMax - vUses);
+    if (vCoolEnd > now) { vb.textContent = "VENUS: COOL (" + fmt(Math.ceil((vCoolEnd - now) / 1000)) + ")"; vb.className = "ven-cool"; } else if (venus) { vb.textContent = "VENUS: ON (" + rem + " left)"; vb.className = "ven-on"; } else { vb.textContent = "VENUS: OFF (" + rem + " left)"; vb.className = "ven"; }
+    if (ovCoolEnd > now) { ob.textContent = "Upgrade Cooldown: " + fmt(Math.ceil((ovCoolEnd - now) / 1000)); ob.className = "ven-cool"; } else { ob.textContent = "Upgrade Cyclotron (+4 VENUS, -10 Z)"; ob.className = "ovd"; }
+  }
+  function parse(raw, allowParticles) { const trimmed = raw.trim(); if (!trimmed) return -1; if (trimmed === "N") return 7; const c = trimmed.toLowerCase(); if (allowParticles) { if (trimmed === "n" || c === "neutron" || c === "0") return 0; if (c === "a" || c === "α" || c === "alpha") return -2; } return MAP.has(c) ? MAP.get(c) : -1; }
+  function fmtBarn(sb) { if (sb >= 1) return sb.toFixed(2) + " b"; if (sb >= 1e-3) return (sb * 1e3).toFixed(1) + " mb"; if (sb >= 1e-6) return (sb * 1e6).toFixed(1) + " ub"; if (sb >= 1e-9) return (sb * 1e9).toFixed(1) + " nb"; if (sb >= 1e-12) return (sb * 1e12).toFixed(2) + " pb"; if (sb >= 1e-15) return (sb * 1e15).toFixed(2) + " fb"; if (sb >= 1e-18) return (sb * 1e18).toFixed(2) + " ab"; if (sb >= 1e-21) return (sb * 1e21).toFixed(2) + " zb"; if (sb >= 1e-24) return (sb * 1e24).toFixed(2) + " yb"; if (sb >= 1e-27) return (sb * 1e27).toFixed(2) + " rb"; return (sb * 1e30).toFixed(2) + " qb"; }
+  function phys(z1, z2) {
+    const mult = (venus ? 10 : 1) * getGridMult();
+    if (z1 === 0) { const zo = z2 + 1; if (zo > 100) return { err: "Fm-258 spontaneous fission limit!" }; const baseSec = zo <= 92 ? 45 : (zo <= 96 ? 1800 * (zo - 92) : (zo - 95) * 345600); return { z: zo, sec: Math.max(2, Math.round(baseSec / mult)), sig: zo <= 94 ? "2.80 b" : "350.0 mb" }; }
+    if (z1 === -2) { const zo = z2 + 2; if (zo > 103) return { err: "Alpha capture (He-4) stops at Lawrencium (Z=103)!" }; const baseSec = zo <= 94 ? 60 : (zo <= 99 ? 120 * (zo - 93) : 600 * (zo - 98)); return { z: zo, sec: Math.max(3, Math.round(baseSec / mult)), sig: zo <= 96 ? "45.0 mb" : "1.2 mb" }; }
+    const z = z1 + z2, c = z1 * z2;
+    let sb = z <= 50 ? 0.05 / Math.pow(1.04, z) : z <= 92 ? 1e-3 / Math.pow(1.08, z - 50) : z <= 103 ? 5e-7 / Math.pow(1.45, z - 92) : z <= 112 ? 1.5e-11 / Math.pow(1.38, z - 103) : z <= 118 ? 3.5e-12 / Math.pow(1.32, z - 112) : z <= 133 ? 8e-14 / Math.pow(1.18, z - 118) : 6.7e-15 / Math.pow(1.16, z - 133);
+    if (c > 1800) sb *= Math.exp(-(c - 1800) / 950); const r = 4.9932e12 * (z2 >= 92 ? 1.2e18 : 5e18) * (sb * 1e-24) * 0.45 * mult; return { z: z, sec: Math.max(3, Math.round(1 / r)), sig: fmtBarn(sb) };
+  }
+  function fmt(s) { if (s < 60) return Math.ceil(s) + "s"; if (s < 3600) return Math.floor(s / 60) + "m " + Math.floor(s % 60) + "s"; if (s < 86400) return Math.floor(s / 3600) + "h " + Math.floor((s % 3600) / 60) + "m"; const d = Math.floor(s / 86400); return d >= 30 ? d + "d (~" + (d / 30).toFixed(1) + "mo)" : d + "d " + Math.floor((s % 86400) / 3600) + "h"; }
+  const CHAINS = new Map([[114,"289Fl (9.82 MeV a, 1.9s) -> 285Cn -> 281Ds (SF)"],[115,"288Mc (10.46 MeV a, 164ms) -> 284Nh -> 280Rg -> 268Db (SF)"],[116,"290Lv (10.84 MeV a, 8.3ms) -> 286Fl -> 282Cn (SF)"],[117,"294Ts (10.81 MeV a, 51ms) -> 290Mc -> 286Nh -> 270Db (SF)"],[118,"294Og (11.65 MeV a, 0.69ms) -> 290Lv -> 286Fl -> 282Cn (SF)"],[133,"329Sa (14.5 MeV a, ~2us) -> 325Uue -> 305Ubu (N=184) -> 297Ts (SF)"],[150,"376Upn (16.8 MeV a, ~0.4us) -> 372Uqo -> 368Uqh -> 340Uqn (SF)"],[229,"598Bbe (QUECTOBARN THRESHOLD 4.4 qb) -> Instant Vacuum Sparking (SF)"]]);
+  function prev() {
+    const br = document.getElementById("bIn").value, tr = document.getElementById("tIn").value, rz = document.getElementById("rZ"), rs = document.getElementById("rS");
+    if (!br.trim() || !tr.trim()) { rz.textContent = ""; rs.textContent = ""; if (!run) { document.getElementById("sSt").textContent = "--"; document.getElementById("tSt").textContent = "--"; } return; }
+    const b = parse(br, true), t = parse(tr, false); if (b === -1 || t < 1) { rz.textContent = "?"; rs.textContent = "Unknown"; return; }
+    const sum = b === 0 ? t + 1 : (b === -2 ? t + 2 : b + t);
+    if (b === 0 && sum > 100) { rz.textContent = "SF!"; rs.textContent = "Fm-258 Limit"; return; } if (b === -2 && sum > 103) { rz.textContent = "MAX"; rs.textContent = "Lr-103 Limit"; return; }
+    if (sum > capZ()) { rz.textContent = SYM.at(sum) || sum; rs.textContent = "Locked Cap"; return; }
+    rz.textContent = SYM.at(sum) || sum; rs.textContent = "Z = " + sum; if (!run) { const p = phys(b, t); document.getElementById("sSt").textContent = p.sig; document.getElementById("tSt").textContent = fmt(p.sec); }
+  }
+  function go() {
+    if (run) return log("(BUSY) Run already active."); const b = parse(document.getElementById("bIn").value, true), t = parse(document.getElementById("tIn").value, false);
+    if (b === -1 || t < 1) return log("(ERR) Enter valid symbols."); if (b > 0 && !unl.has(b)) return log("(LOCKED) Unlock " + SYM.at(b) + " first."); if (!unl.has(t)) return log("(LOCKED) Unlock " + SYM.at(t) + " first.");
+    const p = phys(b, t); if (p.err) return log(p.err); if (p.z > capZ()) return log("(CAP) Exceeds unlocked Z cap.");
+    const now = Date.now(), bLabel = b === 0 ? "n" : (b === -2 ? "α" : SYM.at(b)), gMult = getGridMult(), tags = Array.of(venus ? "(VENUS 10x)" : "", gridBoost ? "(POWER " + gMult + "x)" : "").filter(Boolean).join(" ");
+    run = { b: b, bLabel: bLabel, t: t, z: p.z, s: now, e: now + p.sec * 1000, sig: p.sig, usedVenus: venus };
+    save(); log("(RUN) " + bLabel + " + " + SYM.at(t) + " -> " + SYM.at(p.z) + (tags ? " " + tags : "") + " | " + p.sig + " | Est: " + fmt(p.sec)); tick();
+  }
+  function stop() { if (!run) return; run = null; save(); document.getElementById("pBar").style.width = "0%"; document.getElementById("tSt").textContent = "--"; log("(ABORT) Stopped."); }
+  function wipe() { const wb = document.getElementById("wBtn"); if (!confirmReset) { confirmReset = true; wb.textContent = "Confirm Wipe?"; log("(WARN) Click 'Confirm Wipe?' within 4 seconds to erase all progress!"); resetTimer = setTimeout(() => { confirmReset = false; wb.textContent = "Reset Save"; }, 4000); return; } clearTimeout(resetTimer); confirmReset = false; wb.textContent = "Reset Save"; run = null; venus = false; vMax = 2; vUses = 0; vCoolEnd = 0; ovCoolEnd = 0; unl = new Set(BASE); save(); document.getElementById("bIn").value = ""; document.getElementById("tIn").value = ""; document.getElementById("pBar").style.width = "0%"; document.getElementById("tSt").textContent = "--"; updVenusBtn(); renderPowerCard(); draw(); prev(); log("(RESET) Save data cleared."); }
+  function tick() {
+    checkVenusCool(); updVenusBtn(); if (!run) return; const now = Date.now(), pct = Math.min(100, ((now - run.s) / (run.e - run.s)) * 100);
+    document.getElementById("pBar").style.width = pct.toFixed(2) + "%"; document.getElementById("sSt").textContent = run.sig; document.getElementById("tSt").textContent = fmt(Math.max(0, (run.e - now) / 1000));
+    if (now >= run.e) {
+      const z = run.z, wasVenus = run.usedVenus; unl.add(z); run = null;
+      if (wasVenus) { vUses++; if (vUses >= vMax) { venus = false; vCoolEnd = Date.now() + 30 * 60 * 1000; log("(OVERHEAT) VENUS magnets hit thermal limit after " + vMax + " runs! 30m cryo-cooldown started."); } }
+      save(); document.getElementById("tSt").textContent = "DONE"; updVenusBtn(); renderPowerCard(); draw(); prev(); fanfare(); log("(FOUND) " + SYM.at(z) + " (Z=" + z + ") unlocked!");
+      if (CHAINS.has(z)) log("(BGS) " + CHAINS.get(z)); if (z === 118) log("(PERIOD 8) Oganesson reached! Cap raised to Z=150!"); if (z === 150) log("(PERIOD 9) Unpentnilium reached! Cap raised to Z=250 (Quectobarn zone)!"); if (z === 229) log("(QUECTOBARN) Bibeennium (Z=229) synthesized at 4.4 qb!");
+    }
+  }
+  function draw() {
+    const cap = capZ(), g = document.getElementById("grid"); document.getElementById("uSt").textContent = unl.size + " / " + cap; g.innerHTML = "";
+    for (let z = 1; z <= cap; z++) { const c = document.createElement("div"); c.className = unl.has(z) ? "cell on" : "cell"; const n = document.createElement("div"); n.textContent = z; const s = document.createElement("strong"); s.textContent = SYM.at(z) || z; c.appendChild(n); c.appendChild(s); if (unl.has(z)) c.onclick = function() { document.getElementById(tog ? "bIn" : "tIn").value = SYM.at(z); tog = !tog; prev(); }; g.appendChild(c); }
+  }
+  updVenusBtn(); renderPowerCard(); draw(); prev(); tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
